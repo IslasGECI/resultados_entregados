@@ -59,7 +59,8 @@ def clausula(entregas: tuple[Entrega, ...], mes: int) -> str:
 def renglon(reporte: Reporte, mes: int) -> str:
     """Render one report as a list item."""
 
-    return f"<li>{reporte.titulo} ({clausula(reporte.entregas, mes)})</li>"
+    cambio = f"<br>{reporte.cambio}" if reporte.cambio else ""
+    return f"<li>{reporte.titulo} ({clausula(reporte.entregas, mes)}){cambio}</li>"
 
 
 def mes_enlazado(anio: int, mes: int) -> str:

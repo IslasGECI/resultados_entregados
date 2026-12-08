@@ -23,6 +23,14 @@ class Reporte:
 
     titulo: str
     entregas: tuple[Entrega, ...]
+    cambio: str = ""
+
+
+PREFIJOS_DE_CAMBIO = ("Agregamos", "En esta versión")
+PREFIJO_DE_VERSION = re.compile(
+    r"^(?:Cambiamos|Pasamos) de la versión .*? porque:?\s*", re.IGNORECASE
+)
+COLA_DE_CORREO = re.compile(r"\s*Correo de entrega\s*$", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -54,7 +62,13 @@ def agrupa(registros: list[Registro]) -> Resultado:
     for grupo in por_concepto.values():
         ordenados = sorted(grupo, key=lambda r: (r.fecha, _version(r.version), r.id))
         titulo = ordenados[-1].titulo
-        reportes.append(Reporte(titulo=titulo, entregas=_entregas(ordenados)))
+        reportes.append(
+            Reporte(
+                titulo=titulo,
+                entregas=_entregas(ordenados),
+                cambio=_cambio(ordenados[-1]),
+            )
+        )
         if len(ordenados) > 1:
             versiones = ", ".join(registro.version for registro in ordenados)
             avisos.append(f"{titulo}: {len(ordenados)} versiones en el mes ({versiones}).")
@@ -69,6 +83,18 @@ def agrupa(registros: list[Registro]) -> Resultado:
 
 def _version(texto: str) -> tuple[int, ...]:
     return tuple(int(parte) for parte in re.findall(r"\d+", texto))
+
+
+def _cambio(registro: Registro) -> str:
+    """Explain the change of the last version: its delta or its cleaned notes."""
+
+    if registro.descripcion.startswith(PREFIJOS_DE_CAMBIO):
+        return registro.descripcion
+    sin_prefijo = PREFIJO_DE_VERSION.sub("", registro.notas)
+    sin_cola = COLA_DE_CORREO.sub("", sin_prefijo).strip()
+    if not sin_cola:
+        return ""
+    return sin_cola[:1].upper() + sin_cola[1:]
 
 
 def _entregas(ordenados: list[Registro]) -> tuple[Entrega, ...]:

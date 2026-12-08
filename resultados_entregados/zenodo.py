@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import calendar
+import html
 import json
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -34,6 +36,8 @@ class Registro:
     version: str
     tipo: str
     subtipo: str
+    descripcion: str
+    notas: str
 
 
 def descarga(anio: int, mes: int) -> list[dict]:
@@ -110,4 +114,13 @@ def _registro(hit: dict) -> Registro:
         version=str(metadatos.get("version", "")),
         tipo=str(recurso["type"]),
         subtipo=str(recurso.get("subtype", "")),
+        descripcion=_texto(metadatos.get("description")),
+        notas=_texto(metadatos.get("notes")),
     )
+
+
+def _texto(valor: object) -> str:
+    """Strip the HTML and the extra whitespace from a metadata field."""
+
+    sin_etiquetas = re.sub(r"<[^>]+>", " ", str(valor or ""))
+    return re.sub(r"\s+", " ", html.unescape(sin_etiquetas)).strip()

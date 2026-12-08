@@ -12,6 +12,8 @@ def _registro(
     version: str = "1.0.0",
     tipo: str = "publication",
     subtipo: str = "report",
+    descripcion: str = "",
+    notas: str = "",
 ) -> Registro:
     return Registro(
         id=id_,
@@ -22,6 +24,8 @@ def _registro(
         version=version,
         tipo=tipo,
         subtipo=subtipo,
+        descripcion=descripcion,
+        notas=notas,
     )
 
 
@@ -108,3 +112,54 @@ def test_cuenta_las_versiones_incluidas():
     )
 
     assert resultado.registros == 2
+
+
+def test_usa_la_descripcion_cuando_empieza_con_agregamos():
+    resultado = agrupa(
+        [
+            _registro(
+                descripcion="Agregamos los datos de la semana.",
+                notas="Cambiamos de la versión 1.0.0 a 1.1.0 porque actualizamos datos.",
+            )
+        ]
+    )
+
+    assert resultado.reportes[0].cambio == "Agregamos los datos de la semana."
+
+
+def test_usa_la_descripcion_cuando_empieza_con_en_esta_version():
+    resultado = agrupa(
+        [_registro(descripcion="En esta versión agregamos una figura.", notas="Otra cosa.")]
+    )
+
+    assert resultado.reportes[0].cambio == "En esta versión agregamos una figura."
+
+
+def test_limpia_la_nota():
+    resultado = agrupa(
+        [
+            _registro(
+                descripcion="Un resultado.",
+                notas=(
+                    "Cambiamos de la versión 1.0.0 a 2.0.0 porque: actualizamos los datos. "
+                    "Correo de entrega"
+                ),
+            )
+        ]
+    )
+
+    assert resultado.reportes[0].cambio == "Actualizamos los datos."
+
+
+def test_limpia_la_nota_de_una_version_anterior():
+    resultado = agrupa(
+        [_registro(notas="Pasamos de la versión 3.2.1 a la 3.2.2 porque agregamos figuras.")]
+    )
+
+    assert resultado.reportes[0].cambio == "Agregamos figuras."
+
+
+def test_sin_texto_no_hay_cambio():
+    resultado = agrupa([_registro()])
+
+    assert resultado.reportes[0].cambio == ""

@@ -20,7 +20,7 @@ The status table is the index. A row is `built` only while every automated evide
 | Command surface | built | `tests/test_acceptance_genera_correo.py` |
 | Catalog reading | built | `tests/test_zenodo.py` |
 | Grouping and ordering | built | `tests/test_reportes.py` |
-| Bullet rendering | built | `tests/test_correo.py` |
+| Bullet rendering | built | `tests/test_correo.py`, `tests/test_acceptance_genera_correo.py` |
 | Email template | built | `tests/test_correo.py::test_el_render_sustituye_el_mes_y_la_lista` |
 | Warnings | built | `tests/test_acceptance_avisa.py` |
 | Verification | built | `tests/test_acceptance_genera_correo.py` |
@@ -128,9 +128,15 @@ The clause names the dates in Spanish and links each date to that version's DOI:
 Each link carries its own date, month included, so every anchor reads as a date on its own. The
 title is never a link: the bullet's link is the delivery.
 
+The bullet continues on a second line with the change of the last version. The description supplies
+it when it opens with Agregamos or En esta versión, because those reports record the delta there.
+Otherwise the notes supply it, stripped of the version prefix and of a trailing delivery email line.
+An empty result leaves the second line out.
+
 Why: the reader opens the version delivered on a given date, which is the version DOI, not the
-concept DOI. Linking the whole date, not the clause, keeps each anchor self-contained when copied as
-plain text.
+concept DOI. The second line says what changed without opening the record, and it reuses the text
+the versioning checklist already demands. Linking the whole date, not the clause, keeps each anchor
+self-contained when copied as plain text.
 
 ## Email template
 
