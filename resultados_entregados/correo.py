@@ -44,7 +44,8 @@ def clausula(entregas: tuple[Entrega, ...], mes: int) -> str:
     """Name the delivery dates in Spanish, each one linked to its version."""
 
     enlaces = [
-        f'<a href="https://doi.org/{entrega.doi}">{entrega.fecha.day}</a>' for entrega in entregas
+        f'<a href="https://doi.org/{entrega.doi}">{entrega.fecha.day} de {nombre_mes(mes)}</a>'
+        for entrega in entregas
     ]
     if len(enlaces) == 1:
         dias = enlaces[0]
@@ -52,7 +53,7 @@ def clausula(entregas: tuple[Entrega, ...], mes: int) -> str:
         dias = f"{enlaces[0]} y {enlaces[1]}"
     else:
         dias = f"{', '.join(enlaces[:-1])} y {enlaces[-1]}"
-    return f"entregado el {dias} de {nombre_mes(mes)}"
+    return f"entregado el {dias}"
 
 
 def renglon(reporte: Reporte, mes: int) -> str:

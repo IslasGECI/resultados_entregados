@@ -16,18 +16,18 @@ def test_el_mes_anterior_es_el_anterior_en_el_mismo_anio():
     assert mes_anterior(date(2025, 9, 30)) == (2025, 8)
 
 
-def test_la_clausula_de_una_entrega_enlaza_el_dia():
+def test_la_clausula_de_una_entrega_enlaza_la_fecha():
     texto = clausula((_entrega(22, "10.5281/zenodo.1"),), 9)
 
-    assert texto == 'entregado el <a href="https://doi.org/10.5281/zenodo.1">22</a> de septiembre'
+    assert texto == 'entregado el <a href="https://doi.org/10.5281/zenodo.1">22 de septiembre</a>'
 
 
 def test_la_clausula_de_dos_entregas_usa_y():
     texto = clausula((_entrega(2, "10.5281/zenodo.1"), _entrega(30, "10.5281/zenodo.2")), 7)
 
     assert texto == (
-        'entregado el <a href="https://doi.org/10.5281/zenodo.1">2</a> y '
-        '<a href="https://doi.org/10.5281/zenodo.2">30</a> de julio'
+        'entregado el <a href="https://doi.org/10.5281/zenodo.1">2 de julio</a> y '
+        '<a href="https://doi.org/10.5281/zenodo.2">30 de julio</a>'
     )
 
 
@@ -41,9 +41,9 @@ def test_la_clausula_de_tres_entregas_usa_comas_y_y():
     texto = clausula(entregas, 7)
 
     assert texto == (
-        'entregado el <a href="https://doi.org/10.5281/zenodo.1">8</a>, '
-        '<a href="https://doi.org/10.5281/zenodo.2">15</a> y '
-        '<a href="https://doi.org/10.5281/zenodo.3">18</a> de julio'
+        'entregado el <a href="https://doi.org/10.5281/zenodo.1">8 de julio</a>, '
+        '<a href="https://doi.org/10.5281/zenodo.2">15 de julio</a> y '
+        '<a href="https://doi.org/10.5281/zenodo.3">18 de julio</a>'
     )
 
 
@@ -52,7 +52,7 @@ def test_el_renglon_envuelve_el_titulo_y_la_clausula():
 
     assert renglon(reporte, 7) == (
         "<li>Isla Socorro ("
-        'entregado el <a href="https://doi.org/10.5281/zenodo.1">2</a> de julio'
+        'entregado el <a href="https://doi.org/10.5281/zenodo.1">2 de julio</a>'
         ")</li>"
     )
 

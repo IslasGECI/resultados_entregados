@@ -94,8 +94,8 @@ def test_agrupa_las_entregas_del_mismo_reporte(tmp_path: Path, monkeypatch) -> N
     # Then
     renglones = [renglon for renglon in _renglones(pagina) if "Isla Socorro" in renglon]
     assert len(renglones) == 1
-    assert ">2</a>" in renglones[0]
-    assert ">30</a>" in renglones[0]
+    assert ">2 de julio</a>" in renglones[0]
+    assert ">30 de julio</a>" in renglones[0]
 
 
 def test_enlaza_cada_entrega_a_su_version(tmp_path: Path, monkeypatch) -> None:

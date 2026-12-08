@@ -100,7 +100,7 @@ range and the range grows with each delivery. The bullet shows the title of the 
 earlier date keeps its own link, so the earlier coverage is one click away.
 
 When two versions share a date, the later version supplies the link and the date appears once. The
-email says "el 2 y 30 de julio", not "el 2, 30 y 30 de julio".
+email names 18 July once, not twice.
 
 Bullets are ordered by the group's first delivery date in the month, ascending; ties break on the
 title. A chronological list narrates the month as it happened and needs no configuration.
@@ -114,22 +114,23 @@ Each bullet is one list item: the title as text, then the delivery clause in par
 
 ```html
 <li>Resumen de esfuerzos y capturas en el proyecto de erradicación de gato feral en Isla Socorro de
-mayo de 2014 a junio de 2025 (entregado el <a href="https://doi.org/10.5281/zenodo.15793358">2</a> y
-<a href="https://doi.org/10.5281/zenodo.16617047">30</a> de julio)</li>
+mayo de 2014 a junio de 2025 (entregado el
+<a href="https://doi.org/10.5281/zenodo.15793358">2 de julio</a> y
+<a href="https://doi.org/10.5281/zenodo.16617047">30 de julio</a>)</li>
 ```
 
-The clause names the dates in Spanish and links each day number to that version's DOI:
+The clause names the dates in Spanish and links each date to that version's DOI:
 
-- One delivery: `entregado el <a>22</a> de septiembre`.
-- Two: `entregado el <a>2</a> y <a>30</a> de julio`.
-- Three or more: `entregado el <a>8</a>, <a>15</a> y <a>18</a> de julio`.
+- One delivery: `entregado el <a>22 de septiembre</a>`.
+- Two: `entregado el <a>2 de julio</a> y <a>30 de julio</a>`.
+- Three or more: `entregado el <a>8 de julio</a>, <a>15 de julio</a> y <a>18 de julio</a>`.
 
-The month name appears once, at the end of the clause. The title is never a link: the bullet's link
-is the delivery.
+Each link carries its own date, month included, so every anchor reads as a date on its own. The
+title is never a link: the bullet's link is the delivery.
 
 Why: the reader opens the version delivered on a given date, which is the version DOI, not the
-concept DOI. Linking the day number, not the whole clause, keeps the sentence readable when copied
-as plain text.
+concept DOI. Linking the whole date, not the clause, keeps each anchor self-contained when copied as
+plain text.
 
 ## Email template
 
