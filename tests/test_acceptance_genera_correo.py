@@ -223,3 +223,47 @@ def test_usa_letra_sin_serifas(tmp_path: Path, monkeypatch) -> None:
     cuerpo = re.search(r"<body[^>]*>", pagina)
     assert cuerpo is not None
     assert "sans-serif" in cuerpo.group(0)
+
+
+def test_explica_el_cambio_con_la_descripcion(tmp_path: Path, monkeypatch) -> None:
+    """Given: el archivo de septiembre de 2025
+    When: corremos el comando para ese mes
+    Then: el reporte de Socorro explica el cambio con la descripción de su última versión
+    """
+
+    # Given
+    fuente = DATOS / "2025-09.json"
+    monkeypatch.chdir(tmp_path)
+
+    # When
+    resultado = runner.invoke(app, ["--mes", "2025-09", "--fuente", str(fuente)])
+    pagina = (tmp_path / "salida/2025-09.html").read_text(encoding="utf-8")
+
+    # Then
+    assert resultado.exit_code == 0
+    renglon = next(r for r in _renglones(pagina) if "Isla Socorro" in r)
+    assert "Agregamos los datos de las semanas del 24 y 31 de agosto de 2025" in renglon
+
+
+def test_explica_el_cambio_con_la_nota(tmp_path: Path, monkeypatch) -> None:
+    """Given: el archivo de septiembre de 2025
+    When: corremos el comando para ese mes
+    Then: el reporte de progreso explica el cambio con la nota limpia de su última versión
+    """
+
+    # Given
+    fuente = DATOS / "2025-09.json"
+    monkeypatch.chdir(tmp_path)
+
+    # When
+    resultado = runner.invoke(app, ["--mes", "2025-09", "--fuente", str(fuente)])
+    pagina = (tmp_path / "salida/2025-09.html").read_text(encoding="utf-8")
+
+    # Then
+    assert resultado.exit_code == 0
+    renglon = next(r for r in _renglones(pagina) if "Progreso hacia la erradicación" in r)
+    assert "Actualizamos los datos hasta agosto de 2025" in renglon
+    assert "Agregamos la figura comparativa del CPUE anual" in renglon
+    assert "Cambiamos de la versión" not in renglon
+    assert "Correo de entrega" not in renglon
+    assert "Para Isla Guadalupe" not in renglon
