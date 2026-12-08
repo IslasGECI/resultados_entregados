@@ -182,3 +182,23 @@ def test_enlaza_el_mes_con_la_lista_de_entregas(tmp_path: Path, monkeypatch) -> 
     enlace = re.search(r'<a href="([^"]+)">septiembre</a>', pagina)
     assert enlace is not None
     assert enlace.group(1) == esperado
+
+
+def test_enlaza_la_fecha_con_el_mes(tmp_path: Path, monkeypatch) -> None:
+    """Given: el archivo de septiembre de 2025
+    When: corremos el comando para ese mes
+    Then: la fecha de una entrega enlaza el día y el mes juntos
+    """
+
+    # Given
+    fuente = DATOS / "2025-09.json"
+    monkeypatch.chdir(tmp_path)
+
+    # When
+    resultado = runner.invoke(app, ["--mes", "2025-09", "--fuente", str(fuente)])
+    pagina = (tmp_path / "salida/2025-09.html").read_text(encoding="utf-8")
+
+    # Then
+    assert resultado.exit_code == 0
+    renglon = next(r for r in _renglones(pagina) if "Progreso hacia la erradicación" in r)
+    assert 'href="https://doi.org/10.5281/zenodo.17058363">4 de septiembre</a>' in renglon
