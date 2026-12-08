@@ -7,13 +7,12 @@ services:
     volumes:
       - $PWD:/workdir
 
-  resultados_dev:
+  develop:
+    profiles: ["develop"]
     build:
       context: .
       dockerfile: Dockerfile.dev
-    image: islasgeci/resultados:dev
-    depends_on:
-      - resultados
+    image: islasgeci/resultados:develop
     command: bash
     volumes:
       - $PWD:/workdir

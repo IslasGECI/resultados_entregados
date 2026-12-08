@@ -23,9 +23,10 @@ en el cuerpo del correo. Sin `--mes`, el comando escribe el mes pasado.
 ## Desarrollo
 
 ```shell
-docker compose run --rm resultados_dev make check
-docker compose run --rm resultados_dev make tests
-docker compose run --rm resultados_dev make acceptance
+docker compose --profile develop build develop
+docker compose run --rm develop make check
+docker compose run --rm develop make tests
+docker compose run --rm develop make acceptance
 ```
 
 `make canario` consulta la API real y se corre a mano.

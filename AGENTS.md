@@ -14,14 +14,16 @@ Outside Docker, the package needs Python 3.11 or newer and the dependencies in `
 ## Commands
 
 ```shell
-docker compose build resultados           # production image
-docker compose build resultados_dev       # development image, from the production one
+docker compose build resultados                    # production image
+docker compose --profile develop build develop     # development image, from the production one
 docker compose run --rm resultados --mes 2025-09
-docker compose run --rm resultados_dev make check
-docker compose run --rm resultados_dev make tests
-docker compose run --rm resultados_dev make acceptance
-docker compose run --rm resultados_dev make canario
+docker compose run --rm develop make check
+docker compose run --rm develop make tests
+docker compose run --rm develop make acceptance
+docker compose run --rm develop make canario
 ```
+
+The `develop` service answers the `dev-run`, `dev-build`, `dev-pull`, and `dev-push` aliases.
 
 `make canario` is the only target that reaches the network; it is run by hand.
 

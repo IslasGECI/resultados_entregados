@@ -24,7 +24,7 @@ The status table is the index. A row is `built` only while every automated evide
 | Email template | built | `tests/test_correo.py::test_el_render_sustituye_el_mes_y_la_lista` |
 | Warnings | built | `tests/test_acceptance_avisa.py` |
 | Verification | built | `tests/test_acceptance_genera_correo.py` |
-| Images and compose | planned | manual: `docker compose run --rm resultados_dev make acceptance` |
+| Images and compose | planned | manual: `docker compose run --rm develop make acceptance` |
 | Continuous integration | planned | no artifact yet |
 
 ## Command surface
@@ -216,8 +216,9 @@ and replaces the entry point with the same umask wrapper, so every make target r
 tests run here, and a dependency that only exists because a tool lives here fails the production
 image the day someone runs it.
 
-`docker-compose.yml` declares the two services, `resultados` and `resultados_dev`, each mounting
-`$PWD` at `/workdir`, with the development service built after the production one.
+`docker-compose.yml` declares `resultados` in the default profile and `develop` under the `develop`
+profile, each mounting `$PWD` at `/workdir`. The images are tagged `islasgeci/resultados:latest` and
+`islasgeci/resultados:develop`, so the team's development aliases find the service they expect.
 
 Why: the split is what makes the production image honest — the command runs with exactly what it
 ships — and the volume is what puts the page on the host without a browser inside the container. The

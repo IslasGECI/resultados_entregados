@@ -15,16 +15,16 @@ jobs:
         run: docker compose build resultados
 
       - name: Build the development image
-        run: docker compose build resultados_dev
+        run: docker compose --profile develop build develop
 
       - name: Check style and types
-        run: docker compose run --rm resultados_dev make check
+        run: docker compose run --rm develop make check
 
       - name: Run the unit tests
-        run: docker compose run --rm resultados_dev make tests
+        run: docker compose run --rm develop make tests
 
       - name: Run the acceptance tests
-        run: docker compose run --rm resultados_dev make acceptance
+        run: docker compose run --rm develop make acceptance
 
       - name: Log in to Docker Hub
         env:
