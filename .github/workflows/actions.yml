@@ -1,0 +1,36 @@
+name: CI/CD
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@main
+
+      - name: Build the production image
+        run: docker compose build resultados
+
+      - name: Build the development image
+        run: docker compose build resultados_dev
+
+      - name: Check style and types
+        run: docker compose run --rm resultados_dev make check
+
+      - name: Run the unit tests
+        run: docker compose run --rm resultados_dev make tests
+
+      - name: Run the acceptance tests
+        run: docker compose run --rm resultados_dev make acceptance
+
+      - name: Log in to Docker Hub
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+        run: echo "${DOCKER_PASSWORD}" | docker login --username "${DOCKER_USERNAME}" --password-stdin
+
+      - name: Push the production image
+        run: docker compose push resultados

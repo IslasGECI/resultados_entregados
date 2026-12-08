@@ -1,0 +1,17 @@
+FROM islasgeci/resultados:latest
+
+# Everything below is test tooling. None of it belongs in the production image:
+# a test that only works because a tool lives here is a defect the image split
+# exists to catch.
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends git make \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir black flake8 mypy pytest
+
+WORKDIR /workdir
+
+# The production image runs the command; the development image is a shell.
+ENTRYPOINT ["sh", "-c", "umask 000 && exec \"$@\"", "--"]
+CMD ["bash"]

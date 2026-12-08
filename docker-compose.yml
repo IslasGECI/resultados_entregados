@@ -1,0 +1,19 @@
+services:
+  resultados:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: islasgeci/resultados:latest
+    volumes:
+      - $PWD:/workdir
+
+  resultados_dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: islasgeci/resultados:dev
+    depends_on:
+      - resultados
+    command: bash
+    volumes:
+      - $PWD:/workdir
