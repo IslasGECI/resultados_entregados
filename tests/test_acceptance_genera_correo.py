@@ -202,3 +202,24 @@ def test_enlaza_la_fecha_con_el_mes(tmp_path: Path, monkeypatch) -> None:
     assert resultado.exit_code == 0
     renglon = next(r for r in _renglones(pagina) if "Progreso hacia la erradicación" in r)
     assert 'href="https://doi.org/10.5281/zenodo.17058363">4 de septiembre</a>' in renglon
+
+
+def test_usa_letra_sin_serifas(tmp_path: Path, monkeypatch) -> None:
+    """Given: el archivo de septiembre de 2025
+    When: corremos el comando para ese mes
+    Then: el cuerpo de la página declara una tipografía sin serifas
+    """
+
+    # Given
+    fuente = DATOS / "2025-09.json"
+    monkeypatch.chdir(tmp_path)
+
+    # When
+    resultado = runner.invoke(app, ["--mes", "2025-09", "--fuente", str(fuente)])
+    pagina = (tmp_path / "salida/2025-09.html").read_text(encoding="utf-8")
+
+    # Then
+    assert resultado.exit_code == 0
+    cuerpo = re.search(r"<body[^>]*>", pagina)
+    assert cuerpo is not None
+    assert "sans-serif" in cuerpo.group(0)
