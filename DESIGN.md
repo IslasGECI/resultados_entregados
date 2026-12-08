@@ -136,7 +136,8 @@ plain text.
 
 The page is `resultados_entregados/plantilla.html`, a UTF-8 HTML document with three placeholders:
 the month name for the title, the linked month for the introduction, and the list items. The fixed
-prose lives in the file, in plain semantic HTML with no CSS, no classes, and no timestamps:
+prose lives in the file, in plain semantic HTML with one inline rule on the body, no classes, and no
+timestamps:
 
 ```text
 Hola Fede:
@@ -161,9 +162,10 @@ The closing line is a default, not a decision: changing it means editing the tem
 text edit with a visible diff and no code change. No subject is generated.
 
 Why: the mail client pastes rich text, so paragraphs, an unordered list, and anchors survive the
-copy. CSS would be dropped or mangled, and a subject line inside the body would be pasted as a first
-paragraph someone has to delete. The month link is the audit trail: the reader opens the catalog
-list and checks every delivery of the month at once.
+copy. A stylesheet would be dropped or mangled, and a subject line inside the body would be pasted
+as a first paragraph someone has to delete. The one inline rule survives the paste and sets the
+body face. The month link is the audit trail: the reader opens the catalog list and checks every
+delivery of the month at once.
 
 ## Warnings
 
