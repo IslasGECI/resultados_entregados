@@ -133,16 +133,16 @@ as plain text.
 
 ## Email template
 
-The page is `resultados_entregados/plantilla.html`, a UTF-8 HTML document with two placeholders: one
-for the month name and one for the list items. The fixed prose lives in the file, in plain semantic
-HTML with no CSS, no classes, and no timestamps:
+The page is `resultados_entregados/plantilla.html`, a UTF-8 HTML document with three placeholders:
+the month name for the title, the linked month for the introduction, and the list items. The fixed
+prose lives in the file, in plain semantic HTML with no CSS, no classes, and no timestamps:
 
 ```text
 Hola Fede:
 
 Espero que estés muy bien.
 
-Los resultados que Ciencia de Datos entregó durante {mes} fueron:
+Los resultados que Ciencia de Datos entregó durante {mes_enlazado} fueron:
 {lista}
 
 Que tengas un excelente día.
@@ -151,12 +151,18 @@ Saludos y un abrazo,
 Evaristo
 ```
 
+The linked month points to the community search for that month: publications only, every version,
+from the first to the last day. The title keeps the plain month, because a link inside a title is
+noise. The URL is built from the same month the command already reads, so the link can never name a
+different month than the list.
+
 The closing line is a default, not a decision: changing it means editing the template, which is a
 text edit with a visible diff and no code change. No subject is generated.
 
 Why: the mail client pastes rich text, so paragraphs, an unordered list, and anchors survive the
 copy. CSS would be dropped or mangled, and a subject line inside the body would be pasted as a first
-paragraph someone has to delete.
+paragraph someone has to delete. The month link is the audit trail: the reader opens the catalog
+list and checks every delivery of the month at once.
 
 ## Warnings
 
@@ -212,9 +218,9 @@ container clock honors `TZ`, installs the package with pip, and declares the com
 point behind a shell that lowers the umask. It carries no test tooling.
 
 `Dockerfile.dev` starts from the production image, adds git, make, black, flake8, mypy, and pytest,
-and replaces the entry point with the same umask wrapper, so every make target runs with it. The
-tests run here, and a dependency that only exists because a tool lives here fails the production
-image the day someone runs it.
+puts the mounted repository first on the import path, and replaces the entry point with the same
+umask wrapper, so every make target runs with it. The tests run here, and a dependency that only
+exists because a tool lives here fails the production image the day someone runs it.
 
 `docker-compose.yml` declares `resultados` in the default profile and `develop` under the `develop`
 profile, each mounting `$PWD` at `/workdir`. The images are tagged `islasgeci/resultados:latest` and

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from resultados_entregados import zenodo
 from resultados_entregados.reportes import Entrega, Reporte
 
 PLANTILLA = Path(__file__).with_name("plantilla.html")
@@ -60,9 +61,19 @@ def renglon(reporte: Reporte, mes: int) -> str:
     return f"<li>{reporte.titulo} ({clausula(reporte.entregas, mes)})</li>"
 
 
-def render(mes: int, reportes: tuple[Reporte, ...]) -> str:
+def mes_enlazado(anio: int, mes: int) -> str:
+    """Link the month name to the community list of its deliveries."""
+
+    return f'<a href="{zenodo.url_de_entregas(anio, mes)}">{nombre_mes(mes)}</a>'
+
+
+def render(anio: int, mes: int, reportes: tuple[Reporte, ...]) -> str:
     """Fill the template with the month's list items."""
 
     lista = "\n".join(renglon(reporte, mes) for reporte in reportes)
     plantilla = PLANTILLA.read_text(encoding="utf-8")
-    return plantilla.replace("{{mes}}", nombre_mes(mes)).replace("{{lista}}", lista)
+    return (
+        plantilla.replace("{{mes_enlazado}}", mes_enlazado(anio, mes))
+        .replace("{{mes}}", nombre_mes(mes))
+        .replace("{{lista}}", lista)
+    )

@@ -60,8 +60,10 @@ def test_el_renglon_envuelve_el_titulo_y_la_clausula():
 def test_el_render_sustituye_el_mes_y_la_lista():
     reporte = Reporte(titulo="Isla Socorro", entregas=(_entrega(2, "10.5281/zenodo.1"),))
 
-    pagina = render(7, (reporte,))
+    pagina = render(2025, 7, (reporte,))
 
     assert "{{" not in pagina
-    assert "durante julio fueron" in pagina
+    assert "<title>Resultados entregados en julio</title>" in pagina
+    assert "durante <a href=" in pagina
+    assert ">julio</a> fueron:" in pagina
     assert "<li>Isla Socorro" in pagina

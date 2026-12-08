@@ -7,11 +7,13 @@ import json
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
 COMUNIDAD = "islasgeci"
 URL = "https://zenodo.org/api/communities/{comunidad}/records"
+URL_WEB = "https://zenodo.org/communities/{comunidad}/records"
 TAMANO_DE_PAGINA = 25
 TIEMPO_LIMITE = 30
 
@@ -77,6 +79,17 @@ def registros(hits: list[dict]) -> list[Registro]:
     """Reduce the catalog hits to the fields the email uses."""
 
     return [_registro(hit) for hit in hits]
+
+
+def url_de_entregas(anio: int, mes: int) -> str:
+    """Return the community search that lists every delivery of the month."""
+
+    consulta = quote(_consulta(anio, mes), safe="")
+    return (
+        f"{URL_WEB.format(comunidad=COMUNIDAD)}?q={consulta}"
+        "&f=resource_type%3Apublication"
+        "&f=allversions%3Atrue"
+    )
 
 
 def _consulta(anio: int, mes: int) -> str:

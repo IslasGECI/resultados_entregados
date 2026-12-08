@@ -43,7 +43,7 @@ def genera(
 
     destino = Path("salida") / f"{anio}-{numero:02d}.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(correo.render(numero, resultado.reportes), encoding="utf-8")
+    destino.write_text(correo.render(anio, numero, resultado.reportes), encoding="utf-8")
 
     for aviso in resultado.avisos:
         typer.echo(aviso, err=True)

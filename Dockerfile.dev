@@ -12,6 +12,10 @@ RUN pip install --no-cache-dir black flake8 mypy pytest
 
 WORKDIR /workdir
 
+# The mounted repository is the code under test, not the copy installed in the
+# production image this one inherits.
+ENV PYTHONPATH=/workdir
+
 # The production image runs the command; the development image is a shell.
 ENTRYPOINT ["sh", "-c", "umask 000 && exec \"$@\"", "--"]
 CMD ["bash"]

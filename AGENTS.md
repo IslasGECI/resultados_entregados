@@ -7,7 +7,8 @@ system's shape is in `DESIGN.md`.
 ## Environment
 
 Docker and Docker Compose are the only requirements. The production image carries the command; the
-development image carries the tools. Both mount the repository at `/workdir`.
+development image carries the tools. Both mount the repository at `/workdir`. The development image
+puts that mount first on the import path, so the tests run the code you are editing.
 
 Outside Docker, the package needs Python 3.11 or newer and the dependencies in `pyproject.toml`.
 
