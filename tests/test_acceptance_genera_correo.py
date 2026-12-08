@@ -155,3 +155,30 @@ def test_un_mes_mal_formado_es_un_error_de_uso(tmp_path: Path, monkeypatch) -> N
     # Then
     assert resultado.exit_code == 2
     assert not (tmp_path / "salida").exists()
+
+
+def test_enlaza_el_mes_con_la_lista_de_entregas(tmp_path: Path, monkeypatch) -> None:
+    """Given: el archivo de septiembre de 2025
+    When: corremos el comando para ese mes
+    Then: el mes de la introducción enlaza a las entregas de septiembre en Zenodo
+    """
+
+    # Given
+    fuente = DATOS / "2025-09.json"
+    esperado = (
+        "https://zenodo.org/communities/islasgeci/records"
+        "?q=publication_date%3A%5B2025-09-01%20TO%202025-09-30%5D"
+        "&f=resource_type%3Apublication"
+        "&f=allversions%3Atrue"
+    )
+    monkeypatch.chdir(tmp_path)
+
+    # When
+    resultado = runner.invoke(app, ["--mes", "2025-09", "--fuente", str(fuente)])
+    pagina = (tmp_path / "salida/2025-09.html").read_text(encoding="utf-8")
+
+    # Then
+    assert resultado.exit_code == 0
+    enlace = re.search(r'<a href="([^"]+)">septiembre</a>', pagina)
+    assert enlace is not None
+    assert enlace.group(1) == esperado
